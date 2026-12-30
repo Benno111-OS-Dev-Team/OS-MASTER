@@ -40,7 +40,6 @@ jobs:
             mtools \
             qemu-system-x86 \
             qemu-system-arm \
-            qemu-system-aarch64 \
             qemu-efi-aarch64 \
             qemu-utils \
             ovmf \
