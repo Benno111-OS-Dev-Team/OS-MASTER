@@ -141,17 +141,22 @@ process_t *process_get(int pid) {
 // Get pointer to current_process pointer (for assembly IRQ handler)
 process_t **process_get_current_ptr(void) { return &current_process; }
 
-int process_count_ready(void) {
+static int process_count_ready_up_to(int limit) {
   uint64_t flags = spin_lock_irqsave(&proc_table_lock);
   int count = 0;
   for (int i = 0; i < MAX_PROCESSES; i++) {
     if (proc_table[i].state == PROC_STATE_READY ||
         proc_table[i].state == PROC_STATE_RUNNING) {
-      count++;
+      if (++count == limit)
+        break;
     }
   }
   spin_unlock_irqrestore(&proc_table_lock, flags);
   return count;
+}
+
+int process_count_ready(void) {
+  return process_count_ready_up_to(MAX_PROCESSES);
 }
 
 int process_count_active(void) {
@@ -666,7 +671,7 @@ void process_schedule_from_irq(void) {
   }
 
   // Check how many processes are ready to run
-  int ready_count = process_count_ready();
+  int ready_count = process_count_ready_up_to(current_pid >= 0 ? 2 : 1);
 
   // If kernel is running (current_pid == -1), we should switch to ANY ready
   // process If a process is running, we only switch if there's another ready
@@ -705,7 +710,7 @@ void process_preempt_from_irq(void) {
     return;
   }
 
-  int ready_count = process_count_ready();
+  int ready_count = process_count_ready_up_to(current_pid >= 0 ? 2 : 1);
   if (current_pid >= 0 && ready_count <= 1) {
     return;
   }
@@ -739,7 +744,7 @@ int process_run_kernel_slice(void) {
   if (current_pid >= 0)
     return 0;
 
-  if (process_count_ready() <= 0)
+  if (process_count_ready_up_to(1) <= 0)
     return 0;
 
   process_schedule();
