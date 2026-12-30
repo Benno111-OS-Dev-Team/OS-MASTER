@@ -356,14 +356,7 @@ int pmm_init(void)
     
     printk("PMM: Kernel pages marked\n");
     
-    /* Count free pages */
-    free_pages_count = 0;
-    for (size_t i = 0; i < total_pages && i < EARLY_BITMAP_SIZE * 8; i++) {
-        if (!(early_bitmap[i / 8] & (1 << (i % 8)))) {
-            free_pages_count++;
-        }
-    }
-    
+    /* Buddy initialization computes free_pages_count from the bitmap. */
     buddy_init_from_early_bitmap();
 
     printk("PMM: Buddy allocator initialized\n");
