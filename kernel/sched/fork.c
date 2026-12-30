@@ -167,9 +167,6 @@ long do_fork(unsigned long flags) {
   child->euid = current_task->euid;
   child->suid = current_task->suid;
   child->gid = current_task->gid;
-<<<<<<< HEAD
-  child->umask = current_task->umask;
-=======
   child->egid = current_task->egid;
   child->sgid = current_task->sgid;
   child->group_count = current_task->group_count;
@@ -197,7 +194,6 @@ long do_fork(unsigned long flags) {
     child->cap_inheritable[cap] = current_task->cap_inheritable[cap];
   }
   child->cap_initialized = current_task->cap_initialized;
->>>>>>> 8c9572f4cc7ca61e4a09950ae47b17008999ca1e
   child->state = TASK_RUNNING;
 
   return child->pid;
