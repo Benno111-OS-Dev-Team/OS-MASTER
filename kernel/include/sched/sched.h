@@ -98,15 +98,12 @@ struct task_struct {
   uid_t euid;
   uid_t suid;
   gid_t gid;
-<<<<<<< HEAD
-=======
   gid_t egid;
   gid_t sgid;
   gid_t groups[TASK_MAX_GROUPS];
   int group_count;
   pid_t pgrp;
   pid_t sid;
->>>>>>> 8c9572f4cc7ca61e4a09950ae47b17008999ca1e
   mode_t umask;
 
   /* Process name */
