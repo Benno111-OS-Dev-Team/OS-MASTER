@@ -333,7 +333,6 @@ size_t printk_log_read(char *buf, size_t offset, size_t size)
     return size;
 }
 
-<<<<<<< HEAD
 void printk_set_console_loglevel(int level)
 {
     printk_console_loglevel = printk_clamp_loglevel(level);
@@ -342,10 +341,10 @@ void printk_set_console_loglevel(int level)
 int printk_get_console_loglevel(void)
 {
     return printk_console_loglevel;
-=======
+}
+
 void printk_log_clear(void)
 {
     printk_log_start = 0;
     printk_log_count = 0;
->>>>>>> 8c9572f4cc7ca61e4a09950ae47b17008999ca1e
 }
